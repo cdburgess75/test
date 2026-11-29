@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G90 Remote</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>G90 Remote</h1>
+  <span id="conn" class="pill off">offline</span>
+</header>
+
+<main>
+  <section class="card">
+    <div id="freq" class="freq" title="Scroll or use arrows to tune">--.---.---</div>
+    <div class="row">
+      <span id="mode" class="pill">---</span>
+      <span id="bw" class="muted"></span>
+      <span id="tx" class="pill hidden">TX</span>
+    </div>
+    <div class="meter"><div id="smeter"></div></div>
+    <div class="muted small" id="slabel">S-meter</div>
+  </section>
+
+  <section class="card">
+    <form id="freqForm" class="row">
+      <input id="freqIn" inputmode="decimal" placeholder="kHz, e.g. 14074">
+      <button>Set</button>
+    </form>
+    <div class="row">
+      <label>Step
+        <select id="step">
+          <option value="10">10 Hz</option><option value="100">100 Hz</option>
+          <option value="1000" selected>1 kHz</option><option value="5000">5 kHz</option>
+          <option value="10000">10 kHz</option>
+        </select>
+      </label>
+      <button id="dn">−</button><button id="up">+</button>
+    </div>
+    <div class="bands" id="bands"></div>
+    <div class="modes" id="modes"></div>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <button id="listen">▶ Listen</button>
+      <label>Vol <input id="vol" type="range" min="0" max="2" step="0.05" value="1"></label>
+    </div>
+    <button id="ptt" class="ptt" disabled>Hold to talk (space)</button>
+    <div class="muted small" id="pttNote"></div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

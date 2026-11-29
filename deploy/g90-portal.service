@@ -1,0 +1,15 @@
+[Unit]
+Description=G90 web portal
+After=network.target sound.target rigctld.service
+Wants=rigctld.service
+
+[Service]
+EnvironmentFile=/etc/default/g90-portal
+User=g90portal
+WorkingDirectory=/opt/g90-portal
+ExecStart=/usr/bin/python3 /opt/g90-portal/app.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
